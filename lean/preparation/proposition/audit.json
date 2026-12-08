@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Mathlib Connected requires a nonempty vertex type. Singleton and two-vertex connected graphs remain in scope.",
+      "clause": "domain",
+      "conclusion": "The resulting tree spans the original graph because T is a graph on the same whole type V.",
+      "definitions": "The order is Fintype.card V. Mathlib SimpleGraph supplies symmetry and irreflexivity.",
+      "dependencies": "Only the finite simple graph and connectedness interfaces of Mathlib enter this clause.",
+      "hypotheses": "Section 1 explicitly limits the paper to finite simple graphs, and Problem 4.1 requires connectedness. The adjacent Theorem 1.5 context specifies integer k ≥ 2.",
+      "nonvacuity": "For example, K_{k+1,k+1} is finite, simple and connected for every permitted k.",
+      "quantifiers": "Every finite vertex type, every connected simple graph on it, and all k ≥ 2 are covered.",
+      "scope_and_credit": "Both translations preserve the domain of Ha's Problem 4.1, and ℕ with 2 ≤ k represents the same range of integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When α(G) ≤ k there is no qualifying I and the universal premise holds, agreeing with σ_{k+1}=+∞.",
+      "clause": "independent-degree-sum",
+      "conclusion": "The tree condition is a separate consequent that computes tree degrees.",
+      "definitions": "The set coercion of a Finset expresses independence in G. Summands G.degree v use the ambient graph.",
+      "dependencies": "The finite minimum and its infinity convention come from Ha §1, p. 2, and the target uses a finite-set quantifier.",
+      "hypotheses": "The σ minimum is at least a threshold exactly when every qualifying sum is at least that threshold.",
+      "nonvacuity": "Each part of K_{k+1,k+1} is a qualifying independent set, so the quantified premise has actual instances.",
+      "quantifiers": "The hypothesis quantifies over every I with exactly k+1 distinct vertices.",
+      "scope_and_credit": "The English and Chinese texts both specify exact cardinality and use ambient degree in the sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Casting n to ℤ before subtracting 2 preserves the expression also when n is one. No independent set of this size exists at that order.",
+      "clause": "quantitative-threshold",
+      "conclusion": "The premise implies the existence of the bounded spanning tree, in the direction printed in the question.",
+      "definitions": "For s = ∑ d_G(v), the formal condition is (k+1)(n−2)+k ≤ ks in ℤ.",
+      "dependencies": "The arithmetic equivalence uses k > 0. The rounded sufficient condition proved upstream is additional evidence for the exact implication.",
+      "hypotheses": "Multiplication by positive k preserves the sense of the paper's exact rational inequality, including equality at the threshold.",
+      "nonvacuity": "The bipartite family in Proposition 2.11 with m ≥ k+1 has order km+2 and σ_{k+1}=(k+1)m, one below the paper's threshold, with no acceptable tree.",
+      "quantifiers": "The same lower bound applies to every qualifying independent set and every permitted k.",
+      "scope_and_credit": "Both translations give the same exact rational expression and its integer scaling. This is Ha's Problem 4.1, distinct from Theorem 1.5 under σ_k(G) ≥ n−1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty collection of tree edges imposes no condition on a one-vertex tree. The only edge of a two-vertex tree has degree sum two.",
+      "clause": "bounded-spanning-tree",
+      "conclusion": "The conclusion is d_T(u)+d_T(v) ≤ k+2 for each uv ∈ E(T), as the two translations state.",
+      "definitions": "T ≤ G means every T-edge is in G. T.IsTree gives connectedness and acyclicity on V. T.Adj and T.degree express the formula in §2.",
+      "dependencies": "Definition 1.4 prints E(G) under the maximum. The explicit formula in §2, p. 4, uses N_T(x), the opening of §4 refers to the sought tree, and Proposition 2.11 uses a T-edge to witness failure.",
+      "hypotheses": "The tree follows under precisely the finite connected graph, k ≥ 2, and degree-sum hypotheses already stated.",
+      "nonvacuity": "For K_{k+1,k+1} an alternating Hamiltonian path is a spanning tree with all adjacent degree sums at most four.",
+      "quantifiers": "One tree is required, with a bound for every adjacent pair in that tree.",
+      "scope_and_credit": "The frozen target follows this tree-edge reading of Ha's open question. The TrureTuring result asserts this very consequent in its later proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d5fb85040b3e98faa1e83321f34b5ca18815acb62b8ed39a2705190a42045311",
+  "repository": "lean4human/L4H-20261208-004053-C965-HaProblem41AdjacentDegreeSpanningTree",
+  "reviewer_operation": "site-review-rHh55RbI4YsODm8vtXCKDgioG5F_zbp1dKs5KF2SkDc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Ha's arXiv v1 §1, Definition 1.4, Theorem 1.5, §2's tree-neighbor formula, Proposition 2.11, and the full Problem 4.1 with its surrounding text in §4 against both production translations, the frozen README, and Target.lean. The §4 opening, §2 formula, and spanning-tree application resolve the printed Δ₂(G) and the E(G) subscript in favor of the bound on edges of the spanning tree. The graph domain, k ≥ 2, independent set cardinality, empty-set convention, ambient and tree degrees, exact rational threshold, and implication direction all match. The bipartite obstruction checks the quantitative threshold from below.",
+  "source_digest": "7e089c426525583e05db9eda897033dd9e619efcb6a412d833c1b1f065196d1c",
+  "target_id": "proposition"
+}
