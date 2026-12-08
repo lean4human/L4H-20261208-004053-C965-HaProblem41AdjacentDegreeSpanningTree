@@ -24,6 +24,30 @@
           "value": "这道题研究恰含 k+1 个顶点的独立集的度数和下界，能否控制一棵生成树每条边两端的度数和。对每个 k，Ha 的完全二部图例子在无穷多个图阶上达到所提阈值减一。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness excludes V empty. At order one the spanning tree has no edges. At order two its single edge has degree sum two. An independent set of size k+1 can occur only at order at least k+1, so the order subtraction is interpreted in ℤ throughout.",
+        "correspondence": {
+          "conclusion": "There exists a spanning tree T of G with the sum of the two T-degrees at most k+2 on every edge of T. The preceding paragraph of §4 and the explicit N_T(x) formula in §2 fix the interpretation of the printed Δ₂(G).",
+          "correspondence": "The English and Chinese statements agree on the graph domain, k, the ambient minimum, its empty-set convention, the exact threshold, and the tree-edge conclusion. Multiplying by k > 0 gives the displayed Lean inequality in ℤ for every qualifying Finset.",
+          "definitions": "Section 1, p. 2, defines the ambient degree and independent degree sum, with +∞ when no size-p independent set exists. Section 2, p. 4, indexes the tree bound by tree neighbors.",
+          "hypotheses": "The finite simple graph convention in §1 and the integer k ≥ 2 from the adjacent Theorem 1.5 context apply here. Problem 4.1 requires connectedness and σ_{k+1}(G) ≥ ((k+1)/k)(n−2)+1.",
+          "reviewer": "site-review-rHh55RbI4YsODm8vtXCKDgioG5F_zbp1dKs5KF2SkDc",
+          "scope": "This is the positive implication of Problem 4.1, asked as an open question in Ha's v1. Theorem 1.5 and the sharpness example have their own hypotheses. The numbered questions 4.2 and 4.3 concern rainbow connection.",
+          "source_statement": "Pham Hoang Ha states the degree-sum implication in arXiv:2611.01020v1, §4, p. 13, Problem 4.1. The paragraph before it asks for a spanning tree with the adjacent degree-sum bound used in Theorem 1.5."
+        },
+        "dependencies": "The target uses Mathlib finite types, finite sets, and simple graphs with a local classical decidability instance. Its scope and arithmetic are fixed by Ha's v1, and the fixed TrureTuring theorem is separate resolution evidence.",
+        "domains": "The variables range over all finite simple graphs on V, their connected instances, and all integers k ≥ 2. The finite vertex type may be relabeled, and the tree is on that entire type.",
+        "evidence": {
+          "audit_sha256": "ee4d7562b61a8005452d3e5e1d540426ab5214107e1e459776c8839aa742a784",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d5fb85040b3e98faa1e83321f34b5ca18815acb62b8ed39a2705190a42045311"
+        },
+        "nonvacuity": "The premise has instances with independent sets of the stipulated size. In K_{k+1,k+1} each such set has degree sum (k+1)^2, at least 2(k+1)+1, which is the exact threshold for that order.",
+        "preparer": "site-publication-c78bf295eec3642f43a29f844fd426069fc0020e",
+        "reviewer": "site-review-rHh55RbI4YsODm8vtXCKDgioG5F_zbp1dKs5KF2SkDc",
+        "source_sha256": "7e089c426525583e05db9eda897033dd9e619efcb6a412d833c1b1f065196d1c",
+        "target_digest": "1b8888a38df115c6e049e0dfebbfeb6eece583fcc0d69bf3e549f1c07d96abdb"
+      },
       "source": {
         "authors": [
           "Pham Hoang Ha"
@@ -34,7 +58,7 @@
         "revision": "c78bf295eec3642f43a29f844fd426069fc0020e",
         "sha256": "7e089c426525583e05db9eda897033dd9e619efcb6a412d833c1b1f065196d1c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b8888a38df115c6e049e0dfebbfeb6eece583fcc0d69bf3e549f1c07d96abdb"
     }
   }
