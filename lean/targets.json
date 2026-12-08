@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-004053-C965-HaProblem41AdjacentDegreeSpanningTree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k\\ge 2$ be an integer and let $G$ be a finite connected simple graph with $n$ vertices. For each positive integer $p$, let $\\sigma_p(G)$ be the minimum of $\\sum_{v\\in I}d_G(v)$ over independent sets $I$ of $p$ vertices, with value $+\\infty$ when no such set exists. Here $d_G$ denotes degree in $G$.\n\nSuppose\n$$\n\\sigma_{k+1}(G)\\ \\ge\\ \\frac{k+1}{k}(n-2)+1.\n$$\nMust $G$ have a spanning tree $T$ such that $d_T(u)+d_T(v)\\le k+2$ for every edge $uv\\in E(T)$? The degrees in this bound are taken in $T$.\n\nThe fraction is exact. Equivalently, for every independent set $I$ of $k+1$ vertices, the integer inequality $k\\sum_{v\\in I} d_G(v)\\ge (k+1)(n-2)+k$ holds.",
+          "title": "Ha’s Problem 4.1 on Spanning Trees with Bounded Adjacent Degree Sums",
+          "value": "The question asks how a degree-sum lower bound on independent sets of size k+1 controls the sum of the degrees at both ends of each edge in a spanning tree. Ha’s complete bipartite examples attain the threshold minus one for infinitely many orders at each k."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 2$ 为整数，$G$ 为有 $n$ 个顶点的有限连通简单图。对每个正整数 $p$，令 $\\sigma_p(G)$ 为所有恰有 $p$ 个顶点的独立集 $I$ 的度数和 $\\sum_{v\\in I}d_G(v)$ 的最小值。若不存在这样的独立集，则令 $\\sigma_p(G)=+\\infty$。这里 $d_G$ 是顶点在 $G$ 中的度数。\n\n若\n$$\n\\sigma_{k+1}(G)\\ \\ge\\ \\frac{k+1}{k}(n-2)+1,\n$$\n是否必存在 $G$ 的一棵生成树 $T$，使 $T$ 的每条边 $uv\\in E(T)$ 均满足 $d_T(u)+d_T(v)\\le k+2$？此处两个端点的度数均在 $T$ 中计算。\n\n分式按有理数精确计算。等价地，对每个恰有 $k+1$ 个顶点的独立集 $I$，整数不等式 $k\\sum_{v\\in I}d_G(v)\\ge (k+1)(n-2)+k$ 成立。",
+          "title": "Ha 的问题 4.1：相邻端点度数和有界的生成树",
+          "value": "这道题研究恰含 k+1 个顶点的独立集的度数和下界，能否控制一棵生成树每条边两端的度数和。对每个 k，Ha 的完全二部图例子在无穷多个图阶上达到所提阈值减一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pham Hoang Ha"
+        ],
+        "locator": "arXiv:2611.01020v1, §4, p. 13, Problem 4.1. See §1, p. 2, for σ_p(G), and §2, p. 4, for the tree-edge bound.",
+        "path": "README.md",
+        "prior_credit": "Ha’s Theorem 1.5 gives the same tree-edge bound from σ_k(G) ≥ n−1. His Proposition 2.11 gives a complete bipartite obstruction family and §4 points out its use for sharpness of Problem 4.1. Win’s 1975 theorem, cited as [25] and restated as Theorem 1.3, gives a spanning tree of maximum degree at most k under σ_k(G) ≥ n−1.",
+        "revision": "c78bf295eec3642f43a29f844fd426069fc0020e",
+        "sha256": "7e089c426525583e05db9eda897033dd9e619efcb6a412d833c1b1f065196d1c"
+      },
+      "state": "preparing",
+      "target_digest": "1b8888a38df115c6e049e0dfebbfeb6eece583fcc0d69bf3e549f1c07d96abdb"
+    }
+  }
 }
