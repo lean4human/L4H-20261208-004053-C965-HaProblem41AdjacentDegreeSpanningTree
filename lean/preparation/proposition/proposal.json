@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 2$ be an integer and let $G$ be a finite connected simple graph with $n$ vertices.",
+      "id": "domain",
+      "lean_fragment": "∀ {V : Type*} [Fintype V] {G : SimpleGraph V} {k : ℕ},\n    2 ≤ k →\n    G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $p$, let $\\sigma_p(G)$ be the minimum of $\\sum_{v\\in I}d_G(v)$ over independent sets $I$ of $p$ vertices, with value $+\\infty$ when no such set exists. Here $d_G$ denotes degree in $G$.",
+      "id": "independent-degree-sum",
+      "lean_fragment": "∀ I : Finset V, G.IsIndepSet (I : Set V) → I.card = k + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sigma_{k+1}(G)\\ \\ge\\ \\frac{k+1}{k}(n-2)+1.\n$$",
+      "id": "quantitative-threshold",
+      "lean_fragment": "(k + 1 : ℤ) * ((Fintype.card V : ℤ) - 2) + k ≤\n        (k : ℤ) * (∑ v ∈ I, G.degree v : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $G$ have a spanning tree $T$ such that $d_T(u)+d_T(v)\\le k+2$ for every edge $uv\\in E(T)$? The degrees in this bound are taken in $T$.",
+      "id": "bounded-spanning-tree",
+      "lean_fragment": "∃ T ≤ G, T.IsTree ∧ ∀ ⦃u v⦄, T.Adj u v → T.degree u + T.degree v ≤ k + 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c78bf295eec3642f43a29f844fd426069fc0020e",
+  "reading": {
+    "en": {
+      "contribution": "The target presents the full implication, with an exact integer scaling of the rational bound and an explicit quantifier over the tree's edges.",
+      "credit": "Pham Hoang Ha posed Problem 4.1 in arXiv:2611.01020v1 and pointed to Proposition 2.11 for sharpness. TrureTuring later recorded a formal affirmative resolution at commit ee7fa2a38c08e960e55785b88191af7a521273ca.",
+      "motivation": "Ha asks how ambient degree sums on independent sets of k+1 vertices ensure a spanning tree whose adjacent degree sums are bounded.",
+      "statement": "Let $k\\ge 2$ be an integer and let $G$ be a finite connected simple graph with $n$ vertices. For each positive integer $p$, let $\\sigma_p(G)$ be the minimum of $\\sum_{v\\in I}d_G(v)$ over independent sets $I$ of $p$ vertices, with value $+\\infty$ when no such set exists. Here $d_G$ denotes degree in $G$.\n\nSuppose\n$$\n\\sigma_{k+1}(G)\\ \\ge\\ \\frac{k+1}{k}(n-2)+1.\n$$\nMust $G$ have a spanning tree $T$ such that $d_T(u)+d_T(v)\\le k+2$ for every edge $uv\\in E(T)$? The degrees in this bound are taken in $T$.\n\nThe fraction is exact. Equivalently, for every independent set $I$ of $k+1$ vertices, the integer inequality $k\\sum_{v\\in I} d_G(v)\\ge (k+1)(n-2)+k$ holds.",
+      "title": "Ha’s Problem 4.1 on Spanning Trees with Bounded Adjacent Degree Sums"
+    },
+    "zh": {
+      "contribution": "目标保留原题的完整蕴涵式，将精确有理数下界等价地写成整数不等式，并逐条量化生成树的边。",
+      "credit": "Pham Hoang Ha 在 arXiv:2611.01020v1 提出问题 4.1，并引用命题 2.11 说明阈值的尖锐性。TrureTuring 在固定提交 ee7fa2a38c08e960e55785b88191af7a521273ca 中登记了肯定解答。",
+      "motivation": "Ha 研究恰含 k+1 个顶点的独立集在原图中的度数和如何保证存在一棵每条边的端点度数和都有界的生成树。",
+      "statement": "设 $k\\ge 2$ 为整数，$G$ 为有 $n$ 个顶点的有限连通简单图。对每个正整数 $p$，令 $\\sigma_p(G)$ 为所有恰有 $p$ 个顶点的独立集 $I$ 的度数和 $\\sum_{v\\in I}d_G(v)$ 的最小值。若不存在这样的独立集，则令 $\\sigma_p(G)=+\\infty$。这里 $d_G$ 是顶点在 $G$ 中的度数。\n\n若\n$$\n\\sigma_{k+1}(G)\\ \\ge\\ \\frac{k+1}{k}(n-2)+1,\n$$\n是否必存在 $G$ 的一棵生成树 $T$，使 $T$ 的每条边 $uv\\in E(T)$ 均满足 $d_T(u)+d_T(v)\\le k+2$？此处两个端点的度数均在 $T$ 中计算。\n\n分式按有理数精确计算。等价地，对每个恰有 $k+1$ 个顶点的独立集 $I$，整数不等式 $k\\sum_{v\\in I}d_G(v)\\ge (k+1)(n-2)+k$ 成立。",
+      "title": "Ha 的问题 4.1：相邻端点度数和有界的生成树"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-004053-C965-HaProblem41AdjacentDegreeSpanningTree",
+  "review_scope": {
+    "boundary_cases": "Connectedness excludes V empty. At order one the spanning tree has no edges. At order two its single edge has degree sum two. An independent set of size k+1 can occur only at order at least k+1, so the order subtraction is interpreted in ℤ throughout.",
+    "correspondence": {
+      "conclusion": "There exists a spanning tree T of G with the sum of the two T-degrees at most k+2 on every edge of T. The preceding paragraph of §4 and the explicit N_T(x) formula in §2 fix the interpretation of the printed Δ₂(G).",
+      "correspondence": "The English and Chinese statements agree on the graph domain, k, the ambient minimum, its empty-set convention, the exact threshold, and the tree-edge conclusion. Multiplying by k > 0 gives the displayed Lean inequality in ℤ for every qualifying Finset.",
+      "definitions": "Section 1, p. 2, defines the ambient degree and independent degree sum, with +∞ when no size-p independent set exists. Section 2, p. 4, indexes the tree bound by tree neighbors.",
+      "hypotheses": "The finite simple graph convention in §1 and the integer k ≥ 2 from the adjacent Theorem 1.5 context apply here. Problem 4.1 requires connectedness and σ_{k+1}(G) ≥ ((k+1)/k)(n−2)+1.",
+      "reviewer": "site-review-rHh55RbI4YsODm8vtXCKDgioG5F_zbp1dKs5KF2SkDc",
+      "scope": "This is the positive implication of Problem 4.1, asked as an open question in Ha's v1. Theorem 1.5 and the sharpness example have their own hypotheses. The numbered questions 4.2 and 4.3 concern rainbow connection.",
+      "source_statement": "Pham Hoang Ha states the degree-sum implication in arXiv:2611.01020v1, §4, p. 13, Problem 4.1. The paragraph before it asks for a spanning tree with the adjacent degree-sum bound used in Theorem 1.5."
+    },
+    "dependencies": "The target uses Mathlib finite types, finite sets, and simple graphs with a local classical decidability instance. Its scope and arithmetic are fixed by Ha's v1, and the fixed TrureTuring theorem is separate resolution evidence.",
+    "domains": "The variables range over all finite simple graphs on V, their connected instances, and all integers k ≥ 2. The finite vertex type may be relabeled, and the tree is on that entire type.",
+    "nonvacuity": "The premise has instances with independent sets of the stipulated size. In K_{k+1,k+1} each such set has degree sum (k+1)^2, at least 2(k+1)+1, which is the exact threshold for that order.",
+    "preparer": "site-publication-c78bf295eec3642f43a29f844fd426069fc0020e",
+    "reviewer": "site-review-rHh55RbI4YsODm8vtXCKDgioG5F_zbp1dKs5KF2SkDc",
+    "source_sha256": "7e089c426525583e05db9eda897033dd9e619efcb6a412d833c1b1f065196d1c",
+    "target_digest": "1b8888a38df115c6e049e0dfebbfeb6eece583fcc0d69bf3e549f1c07d96abdb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pham Hoang Ha"
+    ],
+    "locator": "arXiv:2611.01020v1, §4, p. 13, Problem 4.1. See §1, p. 2, for σ_p(G), and §2, p. 4, for the tree-edge bound.",
+    "path": "README.md",
+    "prior_credit": "Ha’s Theorem 1.5 gives the same tree-edge bound from σ_k(G) ≥ n−1. His Proposition 2.11 gives a complete bipartite obstruction family and §4 points out its use for sharpness of Problem 4.1. Win’s 1975 theorem, cited as [25] and restated as Theorem 1.3, gives a spanning tree of maximum degree at most k under σ_k(G) ≥ n−1.",
+    "revision": "c78bf295eec3642f43a29f844fd426069fc0020e",
+    "sha256": "7e089c426525583e05db9eda897033dd9e619efcb6a412d833c1b1f065196d1c"
+  },
+  "source_digest": "7e089c426525583e05db9eda897033dd9e619efcb6a412d833c1b1f065196d1c",
+  "sources": {
+    "README.md": {
+      "sha256": "7e089c426525583e05db9eda897033dd9e619efcb6a412d833c1b1f065196d1c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable local instance {V : Type*} (G : SimpleGraph V) : DecidableRel G.Adj :=\n  Classical.decRel _\n\n/-- Ha's Problem 4.1, with the denominator cleared by multiplication by positive k. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {V : Type*} [Fintype V] {G : SimpleGraph V} {k : ℕ},\n    2 ≤ k →\n    G.Connected →\n    (∀ I : Finset V, G.IsIndepSet (I : Set V) → I.card = k + 1 →\n      (k + 1 : ℤ) * ((Fintype.card V : ℤ) - 2) + k ≤\n        (k : ℤ) * (∑ v ∈ I, G.degree v : ℕ)) →\n    ∃ T ≤ G, T.IsTree ∧ ∀ ⦃u v⦄, T.Adj u v → T.degree u + T.degree v ≤ k + 2\n",
+    "state": "preparing",
+    "target_digest": "1b8888a38df115c6e049e0dfebbfeb6eece583fcc0d69bf3e549f1c07d96abdb"
+  },
+  "target_id": "proposition"
+}
